@@ -1,0 +1,26 @@
+<li class="result">
+  {% if include.award.grade %}<span class="award-grade {{ include.award.color | escape }}"
+    >{% if include.award.certificate %}<button
+      class="certificate-trigger text-button grade-button"
+      data-certificate="{{ include.award.certificate | relative_url }}"
+      data-alt="{{ include.award.event | escape }} certificate"
+    >
+      {{ include.award.grade | escape }}</button
+    >{% else %}{{ include.award.grade | escape }}{% endif %}</span
+  >{% endif %}
+  <span
+    >{% if include.award.event_url %}<a href="{{ include.award.event_url | escape }}">{{ include.award.event | escape }}</a>{% else %}{{
+    include.award.event | escape }}{% endif %}{% if include.award.track %} <span class="muted">· {{ include.award.track | escape }}</span>{% endif
+    %}{% if include.award.project %} · {% if include.award.project_url %}<a href="{{ include.award.project_url | relative_url }}"
+      >{{ include.award.project | escape }}</a
+    >{% else %}{{ include.award.project | escape }}{% endif %}{% endif %}{% if include.award.date %}
+    <span class="muted">· {{ include.award.date | escape }}</span>{% endif %}{% if include.award.certificate %} ·
+    <button
+      class="text-button certificate-trigger"
+      data-certificate="{{ include.award.certificate | relative_url }}"
+      data-alt="{{ include.award.event | escape }} certificate"
+    >
+      Certificate</button
+    >{% endif %}{% if include.award.code %} · <a href="{{ include.award.code | escape }}">GitHub</a>{% endif %}</span
+  >
+</li>

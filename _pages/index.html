@@ -1,0 +1,102 @@
+---
+layout: academic
+permalink: /
+---
+
+{% assign p = site.data.profile %}
+<header class="profile" id="profile">
+  {% if p.photo %}<img class="profile-photo" src="{{ p.photo | relative_url }}" alt="Portrait of {{ p.name | escape }}" />{% endif %}
+  <h1>{{ p.name | escape }} <span lang="zh-Hans">{{ p.chinese_name | escape }}</span></h1>
+  <p class="affiliation">
+    {{ p.position | escape }}, {{ p.university | escape }} · {{ p.location | escape }}<br />Joint training: {{ p.joint_institution | escape }}
+  </p>
+  {% if p.bio %}
+  <p class="bio">{{ p.bio | escape }}</p>
+  {% endif %}
+  <ul class="interests" aria-label="Research interests">
+    {% for interest in p.interests %}
+    <li>{{ interest | escape }}</li>
+    {% endfor %}
+  </ul>
+  <div class="profile-links">
+    {% for link in p.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% endfor %}<button
+      id="theme-toggle"
+      aria-label="Switch to dark mode"
+      aria-pressed="false"
+    >
+      Dark mode
+    </button>
+  </div>
+</header>
+<div class="section-columns">
+  <div class="column">
+    <section id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Selected results</h2>
+      <ul class="results-list">
+        {% for award in site.data.awards %}{% include result-row.html award=award %}{% endfor %}
+      </ul>
+    </section>
+    <section id="publications" aria-labelledby="papers-heading">
+      <h2 id="papers-heading">Papers</h2>
+      {% capture publication_count %}{% bibliography_count %}{% endcapture %}{% assign publication_count = publication_count | strip | plus: 0 %}{% if
+      publication_count > 0 %}{% bibliography %}{% endif %}
+    </section>
+  </div>
+  <div class="column">
+    <section id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      {% assign dated_education = site.data.education | where_exp: 'item', 'item.sort_date != nil' | sort: 'sort_date' | reverse %}{% assign
+      undated_education = site.data.education | where_exp: 'item', 'item.sort_date == nil' %}{% assign education = dated_education | concat:
+      undated_education %}
+      <ul class="rows">
+        {% for item in education %}
+        <li class="education">
+          <div>
+            <span class="education-institution">{{ item.institution | escape }}</span>{% if item.degree %} · {{ item.degree | escape }}{% endif %}{%
+            if item.major %}, {{ item.major | escape }}{% endif %}
+          </div>
+          {% if item.period %}<span class="row-date">{{ item.period | escape }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <ul class="rows">
+        {% for item in site.data.experience %}
+        <li class="experience">
+          {% if item.details %}
+          <details>
+            <summary>
+              <span class="row-title"
+                >{{ item.institution | escape }}{% if item.position and item.location == nil %} · {{ item.position | escape }}{% endif %}</span
+              >{% if item.period %}<span class="row-date">{{ item.period | escape }}</span>{% endif %}{% if item.location %}<span
+                class="row-description"
+                >{{ item.position | escape }} · {{ item.location | escape }}</span
+              >{% endif %}{% if item.summary %}<span class="row-description">{{ item.summary | escape }}</span>{% endif %}
+            </summary>
+            <div class="experience-detail">{{ item.details | markdownify }}</div>
+          </details>
+          {% else %}
+          <div class="experience-row">
+            <span class="row-title"
+              >{{ item.institution | escape }}{% if item.position and item.location == nil %} · {{ item.position | escape }}{% endif %}</span
+            >{% if item.period %}<span class="row-date">{{ item.period | escape }}</span>{% endif %}{% if item.location %}<span
+              class="row-description"
+              >{{ item.position | escape }} · {{ item.location | escape }}</span
+            >{% endif %}{% if item.summary %}<span class="row-description">{{ item.summary | escape }}</span>{% endif %}
+          </div>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+<dialog id="certificate-dialog" aria-labelledby="certificate-title">
+  <div class="dialog-head">
+    <strong id="certificate-title">Certificate</strong><button id="certificate-close" aria-label="Close certificate">×</button>
+  </div>
+  <a id="certificate-full" target="_blank" rel="noopener" aria-label="Open certificate in a new tab"><img id="certificate-image" alt="" /></a>
+  <p>Click the image to open the original.</p>
+</dialog>

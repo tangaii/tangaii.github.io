@@ -1,0 +1,47 @@
+---
+layout: academic
+---
+
+{% assign paper = page.entry %}
+<article class="detail-page">
+  <a class="back" href="{{ '/#publications' | relative_url }}">← Back to publications</a>
+  <p class="eyebrow">
+    {% if paper.journal %}{{ paper.journal | escape }}{% else %}{{ paper.booktitle | escape }}{% endif %}{% if paper.status %} · {{ paper.status |
+    escape }}{% endif %}{% if paper.year %} · {{ paper.year | escape }}{% endif %}
+  </p>
+  <h1>{{ paper.title | escape }}</h1>
+  <p>
+    {{ paper.author | escape | replace: ' and ', ', ' | replace: 'Ai Tang', '<strong>Ai Tang</strong>' | replace: 'Tang, Ai', '<strong
+      >Tang, Ai</strong
+    >' }}
+  </p>
+  {% if paper.affiliations %}
+  <p class="muted">{{ paper.affiliations | escape }}</p>
+  {% endif %}
+  <div class="item-links">
+    {% if paper.pdf %}<a href="{{ paper.pdf | escape }}">PDF</a>{% endif %}{% if paper.code %}<a href="{{ paper.code | escape }}">Code</a>{% endif
+    %}{% if paper.project %}<a href="{{ paper.project | escape }}">Project</a>{% endif %}{% if paper.doi %}<a
+      href="https://doi.org/{{ paper.doi | escape }}"
+      >DOI</a
+    >{% endif %}{% if paper.supp %}<a href="{{ paper.supp | escape }}">Supplement</a>{% endif %}
+  </div>
+  <div class="detail-content">
+    {% if paper.abstract %}
+    <h2>Abstract</h2>
+    <p>{{ paper.abstract | escape }}</p>
+    {% endif %}{% if paper.framework %}
+    <h2>Framework</h2>
+    <p>{{ paper.framework | escape }}</p>
+    {% endif %}{% if paper.method %}
+    <h2>Method</h2>
+    <p>{{ paper.method | escape }}</p>
+    {% endif %}{% if paper.results %}
+    <h2>Results</h2>
+    <p>{{ paper.results | escape }}</p>
+    {% endif %}{% if paper.visualization %}
+    <h2>Visualization</h2>
+    <img src="{{ paper.visualization | escape }}" alt="Visualization for {{ paper.title | escape }}" />{% endif %}
+    <h2 id="citation">Citation</h2>
+    <pre><code>{{ paper.bibtex | escape }}</code></pre>
+  </div>
+</article>

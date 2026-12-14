@@ -20,15 +20,15 @@ jobs:
       - name: Setup Node.js ⚙️
         uses: actions/setup-node@v7
       - name: Install Prettier 💾
-        run: npm install --save-dev --save-exact prettier @shopify/prettier-plugin-liquid
+        run: npm ci
       - name: Prettier Check 🔎
         id: prettier
-        run: npx prettier . --check
+        run: npx prettier --check --no-error-on-unmatched-pattern "_config.yml" "_data/{profile,awards,education,experience,services}.yml" "_layouts/**/*.{html,liquid}" "_includes/**/*.{html,liquid}" "_pages/**/*.{html,md}" "_projects/**/*.md" "_news/**/*.md" "assets/css/**/*.css" "assets/js/**/*.js" "MAINTENANCE.md" "PENDING.md" ".github/workflows/{deploy,axe,broken-links-site,upgrade-check,update-citations,prettier}.yml"
       - name: Create diff 📝
         # https://docs.github.com/en/actions/learn-github-actions/expressions#failure
         if: ${{ failure() }}
         run: |
-          npx prettier . --write
+          npx prettier --write --no-error-on-unmatched-pattern "_config.yml" "_data/{profile,awards,education,experience,services}.yml" "_layouts/**/*.{html,liquid}" "_includes/**/*.{html,liquid}" "_pages/**/*.{html,md}" "_projects/**/*.md" "_news/**/*.md" "assets/css/**/*.css" "assets/js/**/*.js" "MAINTENANCE.md" "PENDING.md" ".github/workflows/{deploy,axe,broken-links-site,upgrade-check,update-citations,prettier}.yml"
           git diff -- . ':(exclude)package-lock.json' ':(exclude)package.json' > diff.txt
           npm install -g diff2html-cli
           diff2html -i file -s side -F diff.html -- diff.txt

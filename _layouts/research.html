@@ -1,0 +1,21 @@
+---
+layout: academic
+---
+
+<article class="detail-page">
+  <a class="back" href="{{ '/#results' | relative_url }}">← Back to selected results</a>
+  <p class="eyebrow">Research project</p>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.subtitle %}
+  <p class="detail-subtitle">{{ page.subtitle | escape }}</p>
+  {% endif %}{% if page.authors %}
+  <p>{{ page.authors | join: ', ' | escape }}</p>
+  {% endif %}{% if page.focus %}
+  <ul class="interests">
+    {% for item in page.focus %}
+    <li>{{ item | escape }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="detail-content">{{ content }}</div>
+</article>

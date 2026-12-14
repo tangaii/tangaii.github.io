@@ -1,0 +1,16 @@
+---
+---
+
+<article class="publication">
+  <a class="paper-title" href="{{ details | escape }}">{{ entry.title | escape }}</a>
+  <div class="paper-meta">
+    {{ entry.author | escape | replace: ' and ', ', ' | replace: 'Ai Tang', '<strong>Ai Tang</strong>' | replace: 'Tang, Ai', '<strong
+      >Tang, Ai</strong
+    >' }}{% if entry.journal %} · {{ entry.journal | escape }}{% elsif entry.booktitle %} · {{ entry.booktitle | escape }}{% endif %}{% if entry.year
+    %} · {{ entry.year | escape }}{% endif %}{% if entry.status %} · {{ entry.status | escape }}{% endif %}{% if entry.pdf %} ·
+    <a href="{{ entry.pdf | escape }}">PDF</a>{% endif %}{% if entry.code %} · <a href="{{ entry.code | escape }}">Code</a>{% endif %}{% if
+    entry.project %} · <a href="{{ entry.project | escape }}">Project</a>{% endif %}{% if entry.doi %} ·
+    <a href="https://doi.org/{{ entry.doi | escape }}">DOI</a>{% endif %}{% if entry.supp %} · <a href="{{ entry.supp | escape }}">Supplement</a>{%
+    endif %} · <a href="{{ details | escape }}#citation">BibTeX</a>
+  </div>
+</article>

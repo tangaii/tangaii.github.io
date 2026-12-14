@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{ site.description | strip_newlines | escape }}" />
+    <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Ai Tang</title>
+    <link rel="canonical" href="{{ page.url | absolute_url }}" />
+    <link rel="preload" href="{{ '/assets/fonts/source-sans-3-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    </script>
+    <script defer src="{{ '/assets/js/academic.js' | relative_url }}"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shell">
+      <main id="main">{{ content }}</main>
+      <footer>
+        © {{ site.time | date: '%Y' }} Ai Tang · Last updated {{ site.time | date: '%b %Y' }} · <a href="https://jekyllrb.com/">Jekyll</a> ·
+        <a href="https://github.com/alshedivat/al-folio">al-folio</a> · <a href="{{ '/LICENSE' | relative_url }}">License</a> ·
+        <a href="{{ '/assets/fonts/SOURCE-SANS-LICENSE.txt' | relative_url }}">Font license</a>
+      </footer>
+    </div>
+  </body>
+</html>

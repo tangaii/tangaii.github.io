@@ -1,0 +1,41 @@
+- event: FLARE @ MICCAI 2026
+  grade: Meritorious Winner Award
+  color: merit
+  certificate: /assets/img/awards/miccai-flare-2026.png
+  track: "Task 3: Multimodal Model for Medical Image Parsing"
+  project: "MedParse: A Task-Specialized Vision-Language Framework for Medical Image Parsing"
+  code: https://github.com/tangaii/MedParse
+  project_url: https://github.com/tangaii/MedParse
+- event: Trustworthy Agentic AI @ UbiComp/ISWC 2026
+  grade: Silver Award
+  color: silver
+  certificate: /assets/img/awards/medvera-silver.png
+  track: "Track 1: MedLongTrust-EHR"
+  project: "MedVERA: Protocol-Aware Exact-Set Evidence Grounding for Trustworthiness Verification over Longitudinal EHRs"
+  event_url: https://trustworthy-agentic-ai.github.io/
+  project_url: /projects/medvera/
+  code: https://github.com/tangaii/MedVERA
+- event: Trustworthy Agentic AI @ UbiComp/ISWC 2026
+  grade: Bronze Award
+  color: bronze
+  certificate: /assets/img/awards/prior-bronze.png
+  track: "Track 2: PII-PolicyBench"
+  project: "PRIOR: Policy-and Risk-Informed Whole-Output Expert Routing for Policy-Compliant PII Detection"
+  project_url: https://github.com/tangaii/PRIOR
+  code: https://github.com/tangaii/PRIOR
+- event: ISICDM 2026
+  grade: Meritorious Winner Award
+  color: merit
+  certificate: /assets/img/awards/isicdm.jpg
+  track: "Challenge 4: Aortic Dissection Challenge"
+  project: Aortic Anatomical Prior-Guided CTA Synthesis and Global–Local Collaborative Diagnosis Network
+  project_url: /projects/aortic-dissection/
+  code: https://github.com/tangaii/ISICDM-2026
+- event: Kaggle PTCG AI Battle Challenge Simulation
+  grade: Bronze Medal
+  color: bronze
+  certificate: /assets/img/awards/kaggle-ptcg-bronze.png
+  track: Rank 358/6807
+  project: Bronze Medal Solution for Kaggle PTCG AI Battle Challenge Simulation
+  project_url: https://github.com/tangaii/Kaggle---PTCG-AI-Battle-Challenge-Simulation-Bronze-Medal-Solution
+  code: https://github.com/tangaii/Kaggle---PTCG-AI-Battle-Challenge-Simulation-Bronze-Medal-Solution
