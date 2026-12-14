@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://tangaii.github.io/al-folio/sitemap.xml
+Sitemap: https://tangaii.github.io/sitemap.xml
